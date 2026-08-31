@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Right — North West Market Stallholder Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFE9DC;
+    --paper-dim:#E4DDCB;
+    --ink:#1C1B18;
+    --ink-soft:#55524A;
+    --canvas:#223B36;
+    --canvas-dim:#1A2E2A;
+    --rust:#A6431D;
+    --gold:#C89B3C;
+    --line:#C9C0A9;
+    --good:#3E6B4F;
+    --bad:#A6431D;
+    --neutral:#8A7F5C;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+  }
+  .slab{font-family:'Roboto Slab',serif;}
+
+  header{
+    background:var(--canvas);
+    color:var(--paper);
+    padding:44px 24px 40px;
+  }
+  .header-inner{max-width:1080px;margin:0 auto;}
+  header h1{
+    font-family:'Roboto Slab',serif;
+    font-weight:700;
+    font-size:clamp(28px,4vw,42px);
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+  }
+  header p{
+    max-width:640px;
+    color:#D7CFB8;
+    font-size:15.5px;
+    margin:0;
+  }
+  .stamp-row{
+    display:flex;
+    gap:28px;
+    margin-top:26px;
+    flex-wrap:wrap;
+  }
+  .stamp-stat{border-left:2px solid var(--gold);padding-left:12px;}
+  .stamp-stat .num{font-family:'Roboto Slab',serif;font-size:26px;font-weight:700;display:block;color:#fff;}
+  .stamp-stat .lbl{font-size:12.5px;color:#B9AF92;}
+
+  main{max-width:1080px;margin:0 auto;padding:36px 24px 80px;}
+  .layout{display:grid;grid-template-columns:340px 1fr;gap:36px;align-items:start;}
+  @media (max-width:820px){.layout{grid-template-columns:1fr;}}
+
+  .ledger-card{
+    background:var(--paper-dim);
+    border-top:4px solid var(--rust);
+    padding:24px 22px;
+  }
+  .ledger-card h2{
+    font-family:'Roboto Slab',serif;
+    font-size:19px;
+    margin:0 0 4px;
+  }
+  .ledger-card .sub{font-size:13px;color:var(--ink-soft);margin:0 0 20px;}
+
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 5px;color:var(--ink);}
+  label.first{margin-top:0;}
+  input[type=text],input[type=date],input[type=number],select,textarea{
+    width:100%;
+    padding:9px 10px;
+    border:1px solid var(--line);
+    background:#fff;
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    color:var(--ink);
+  }
+  textarea{resize:vertical;min-height:70px;}
+  .radio-group{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap;}
+  .radio-group label{
+    display:flex;align-items:center;gap:6px;
+    border:1px solid var(--line);padding:6px 12px;font-size:13.5px;font-weight:500;
+    cursor:pointer;background:#fff;margin:0;
+  }
+  .radio-group input{margin:0;}
+  .check-line{display:flex;align-items:flex-start;gap:8px;margin-top:16px;font-size:12.5px;color:var(--ink-soft);}
+  .check-line input{margin-top:3px;}
+
+  button{
+    margin-top:20px;
+    width:100%;
+    background:var(--rust);
+    color:#fff;
+    border:none;
+    padding:12px;
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    cursor:pointer;
+    letter-spacing:0.01em;
+  }
+  button:hover{background:#8C3818;}
+  button:disabled{background:#B9AF92;cursor:default;}
+  .form-msg{font-size:13px;margin-top:10px;color:var(--good);}
+
+  .toolbar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+  .toolbar input,.toolbar select{width:auto;flex:1;min-width:160px;background:#fff;border:1px solid var(--line);padding:9px 10px;font-family:'Inter',sans-serif;font-size:14px;}
+
+  .organiser-block{margin-bottom:30px;}
+  .organiser-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:8px;margin-bottom:2px;flex-wrap:wrap;gap:6px;
+  }
+  .organiser-head h3{font-family:'Roboto Slab',serif;font-size:20px;margin:0;}
+  .organiser-meta{font-size:13px;color:var(--ink-soft);}
+  .organiser-score{display:flex;align-items:center;gap:10px;}
+  .avg-badge{
+    font-family:'Roboto Slab',serif;font-weight:700;font-size:14px;
+    border:2px solid var(--ink);border-radius:50%;
+    width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+  }
+
+  .review-row{
+    display:grid;grid-template-columns:110px 1fr 90px;gap:14px;
+    padding:14px 0;border-bottom:1px solid var(--line);
+    font-size:14px;align-items:start;
+  }
+  @media (max-width:600px){.review-row{grid-template-columns:1fr;gap:4px;}}
+  .review-row .venue{font-weight:600;}
+  .review-row .meta-line{color:var(--ink-soft);font-size:12.5px;margin:3px 0 6px;}
+  .review-row .comment{color:var(--ink);}
+  .rating-stamp{
+    justify-self:end;
+    font-family:'Roboto Slab',serif;font-size:11px;font-weight:700;
+    padding:4px 10px;border:2px solid;white-space:nowrap;
+    letter-spacing:0.03em;
+  }
+  .rating-stamp.good{color:var(--good);border-color:var(--good);}
+  .rating-stamp.bad{color:var(--bad);border-color:var(--bad);}
+  .rating-stamp.neutral{color:var(--neutral);border-color:var(--neutral);}
+
+  .empty-state{
+    border:1px dashed var(--line);
+    padding:40px 20px;text-align:center;color:var(--ink-soft);font-size:14.5px;
+  }
+  footer{max-width:1080px;margin:0 auto;padding:0 24px 50px;font-size:12.5px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>Event Right</h1>
+    <p>The North West's shared ledger of market events, organisers and venues — built by stallholders, for stallholders. Log what you traded at. Check before you sign up.</p>
+    <div class="stamp-row" id="statRow"></div>
+  </div>
+</header>
+
+<main>
+  <div class="layout">
+
+    <div class="ledger-card">
+      <h2>Log an event</h2>
+      <p class="sub">Two minutes, no login. Entries appear in the ledger straight away.</p>
+      <form id="reviewForm">
+        <label class="first">Organiser / promoter name</label>
+        <input type="text" id="organiser" required placeholder="e.g. Northgate Events Ltd">
+
+        <label>Venue name</label>
+        <input type="text" id="venue" required placeholder="e.g. Wigan Market Hall">
+
+        <label>Location (town / postcode)</label>
+        <input type="text" id="location" required placeholder="e.g. Wigan, WN1">
+
+        <label>Your stall type</label>
+        <select id="stallType">
+          <option value="Food & drink">Food & drink</option>
+          <option value="Toys">Toys</option>
+          <option value="Face painting">Face painting</option>
+          <option value="Jewellery">Jewellery</option>
+          <option value="Clothing & accessories">Clothing & accessories</option>
+          <option value="Homeware & gifts">Homeware & gifts</option>
+          <option value="Art & crafts">Art & crafts</option>
+          <option value="Beauty & wellness">Beauty & wellness</option>
+          <option value="Plants & flowers">Plants & flowers</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label>Event date</label>
+        <input type="date" id="eventDate">
+
+        <label>Footfall on the day</label>
+        <select id="footfall">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+
+        <label>Stall fee paid (£, optional)</label>
+        <input type="number" id="fee" min="0" step="1" placeholder="e.g. 35">
+
+        <label>Was it profitable for you?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="profitable" value="yes" checked> Yes</label>
+          <label><input type="radio" name="profitable" value="no"> No</label>
+          <label><input type="radio" name="profitable" value="broke-even"> Broke even</label>
+        </div>
+
+        <label>Overall rating</label>
+        <div class="radio-group">
+          <label><input type="radio" name="rating" value="good" checked> Good</label>
+          <label><input type="radio" name="rating" value="neutral"> Neutral</label>
+          <label><input type="radio" name="rating" value="bad"> Bad</label>
+        </div>
+
+        <label>Comments</label>
+        <textarea id="comments" placeholder="Anything other stallholders should know — parking, organiser communication, weather cover, whether promises were kept, etc. Stick to facts."></textarea>
+
+        <div class="check-line">
+          <input type="checkbox" id="attended" checked>
+          <span>I confirm I personally traded at this event (unverified, but please be honest — this builds trust for everyone).</span>
+        </div>
+
+        <button type="submit" id="submitBtn">Add to the ledger</button>
+        <div class="form-msg" id="formMsg" style="display:none;"></div>
+      </form>
+    </div>
+
+    <div>
+      <div class="toolbar">
+        <input type="text" id="searchBox" placeholder="Search organiser, venue or town…">
+        <select id="ratingFilter">
+          <option value="">All ratings</option>
+          <option value="good">Good only</option>
+          <option value="neutral">Neutral only</option>
+          <option value="bad">Bad only</option>
+        </select>
+        <select id="stallTypeFilter">
+          <option value="">All stall types</option>
+          <option value="Food & drink">Food & drink</option>
+          <option value="Toys">Toys</option>
+          <option value="Face painting">Face painting</option>
+          <option value="Jewellery">Jewellery</option>
+          <option value="Clothing & accessories">Clothing & accessories</option>
+          <option value="Homeware & gifts">Homeware & gifts</option>
+          <option value="Art & crafts">Art & crafts</option>
+          <option value="Beauty & wellness">Beauty & wellness</option>
+          <option value="Plants & flowers">Plants & flowers</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div id="ledgerOutput"><div class="empty-state">Loading the ledger…</div></div>
+    </div>
+
+  </div>
+
+  <footer>
+    Data here is entered directly by stallholders and shown as submitted. Event Right doesn't verify attendance or independently confirm claims — treat it as one input among several before booking a pitch. Entries are visible to anyone who opens this page.
+  </footer>
+</main>
+
+<script>
+let reviews = [];
+
+function mapRow(row){
+  return {
+    id: row.id,
+    organiser: row.organiser,
+    venue: row.venue,
+    location: row.location,
+    stallType: row.stall_type,
+    eventDate: row.event_date ? String(row.event_date).slice(0,10) : '',
+    footfall: row.footfall,
+    fee: row.fee,
+    profitable: row.profitable,
+    rating: row.rating,
+    comments: row.comments,
+    attended: row.attended,
+    submittedAt: row.submitted_at
+  };
+}
+
+async function loadReviews(){
+  try{
+    const res = await fetch('/api/reviews');
+    if(!res.ok) throw new Error('Failed to load');
+    const rows = await res.json();
+    reviews = rows.map(mapRow);
+  }catch(e){
+    console.error('Load error', e);
+    reviews = [];
+  }
+  render();
+}
+
+async function saveReview(entry){
+  const res = await fetch('/api/reviews', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(entry)
+  });
+  if(!res.ok) throw new Error('Failed to save');
+  return res.json();
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str || '';
+  return d.innerHTML;
+}
+
+function ratingLabel(r){
+  return r === 'good' ? 'GOOD' : r === 'bad' ? 'BAD' : 'NEUTRAL';
+}
+
+function scoreValue(r){
+  return r === 'good' ? 1 : r === 'bad' ? -1 : 0;
+}
+
+function render(){
+  const search = document.getElementById('searchBox').value.trim().toLowerCase();
+  const ratingF = document.getElementById('ratingFilter').value;
+  const stallTypeF = document.getElementById('stallTypeFilter').value;
+
+  let filtered = reviews.filter(r=>{
+    const hay = (r.organiser+' '+r.venue+' '+r.location).toLowerCase();
+    const matchesSearch = !search || hay.includes(search);
+    const matchesRating = !ratingF || r.rating === ratingF;
+    const matchesStallType = !stallTypeF || r.stallType === stallTypeF;
+    return matchesSearch && matchesRating && matchesStallType;
+  });
+
+  // Stats
+  const total = reviews.length;
+  const organisersSet = new Set(reviews.map(r=>r.organiser.trim().toLowerCase()));
+  const goodPct = total ? Math.round(100*reviews.filter(r=>r.rating==='good').length/total) : 0;
+  document.getElementById('statRow').innerHTML = `
+    <div class="stamp-stat"><span class="num">${total}</span><span class="lbl">Events logged</span></div>
+    <div class="stamp-stat"><span class="num">${organisersSet.size}</span><span class="lbl">Organisers tracked</span></div>
+    <div class="stamp-stat"><span class="num">${total?goodPct+'%':'—'}</span><span class="lbl">Rated good</span></div>
+  `;
+
+  const out = document.getElementById('ledgerOutput');
+  if(!filtered.length){
+    out.innerHTML = `<div class="empty-state">${total ? 'No entries match your filters.' : 'No entries logged yet — be the first stallholder to add one.'}</div>`;
+    return;
+  }
+
+  // Group by organiser
+  const groups = {};
+  filtered.forEach(r=>{
+    const key = r.organiser.trim();
+    if(!groups[key]) groups[key] = [];
+    groups[key].push(r);
+  });
+
+  const sortedOrganisers = Object.keys(groups).sort((a,b)=>groups[b].length - groups[a].length);
+
+  out.innerHTML = sortedOrganisers.map(org=>{
+    const rows = groups[org].sort((a,b)=> new Date(b.submittedAt) - new Date(a.submittedAt));
+    const avg = rows.reduce((s,r)=>s+scoreValue(r.rating),0) / rows.length;
+    const avgLabel = avg > 0.25 ? 'G' : avg < -0.25 ? 'B' : 'N';
+    const avgClass = avg > 0.25 ? 'good' : avg < -0.25 ? 'bad' : 'neutral';
+
+    const rowsHtml = rows.map(r=>`
+      <div class="review-row">
+        <div><strong>${escapeHtml(r.venue)}</strong></div>
+        <div>
+          <div class="meta-line">${escapeHtml(r.stallType || 'Stall type n/a')} · ${escapeHtml(r.location)} · ${r.eventDate ? r.eventDate : 'date n/a'} · Footfall: ${r.footfall} · ${r.fee ? '£'+escapeHtml(String(r.fee))+' fee' : 'fee n/a'} · ${r.profitable === 'yes' ? 'Profitable' : r.profitable === 'no' ? 'Not profitable' : 'Broke even'}${r.attended ? ' · Self-verified attendee' : ''}</div>
+          <div class="comment">${escapeHtml(r.comments) || '<em>No further comments.</em>'}</div>
+        </div>
+        <div class="rating-stamp ${r.rating}">${ratingLabel(r.rating)}</div>
+      </div>
+    `).join('');
+
+    return `
+      <div class="organiser-block">
+        <div class="organiser-head">
+          <h3>${escapeHtml(org)}</h3>
+          <div class="organiser-score">
+            <span class="organiser-meta">${rows.length} logged event${rows.length>1?'s':''}</span>
+            <span class="avg-badge" style="border-color:var(--${avgClass==='G'?'good':avgClass==='B'?'bad':'neutral'})">${avgLabel}</span>
+          </div>
+        </div>
+        ${rowsHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+document.getElementById('reviewForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const msg = document.getElementById('formMsg');
+  btn.disabled = true;
+  btn.textContent = 'Adding…';
+
+  const entry = {
+    organiser: document.getElementById('organiser').value.trim(),
+    venue: document.getElementById('venue').value.trim(),
+    location: document.getElementById('location').value.trim(),
+    stallType: document.getElementById('stallType').value,
+    eventDate: document.getElementById('eventDate').value || null,
+    footfall: document.getElementById('footfall').value,
+    fee: document.getElementById('fee').value || null,
+    profitable: document.querySelector('input[name=profitable]:checked').value,
+    rating: document.querySelector('input[name=rating]:checked').value,
+    comments: document.getElementById('comments').value.trim(),
+    attended: document.getElementById('attended').checked
+  };
+
+  try{
+    await saveReview(entry);
+    await loadReviews();
+    document.getElementById('reviewForm').reset();
+    document.getElementById('attended').checked = true;
+    msg.style.display = 'block';
+    msg.textContent = 'Added to the ledger. Thank you.';
+    setTimeout(()=>{ msg.style.display='none'; }, 3500);
+  }catch(err){
+    msg.style.display = 'block';
+    msg.style.color = 'var(--bad)';
+    msg.textContent = 'Something went wrong — please try again.';
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Add to the ledger';
+});
+
+document.getElementById('searchBox').addEventListener('input', render);
+document.getElementById('ratingFilter').addEventListener('change', render);
+document.getElementById('stallTypeFilter').addEventListener('change', render);
+
+loadReviews();
+</script>
+</body>
+</html>
